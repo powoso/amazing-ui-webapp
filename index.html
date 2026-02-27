@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LumenFlow | Creative Command Center</title>
+    <meta
+      name="description"
+      content="A polished, responsive project command center with an expressive interface and practical workflow UX."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-a" aria-hidden="true"></div>
+    <div class="bg-shape shape-b" aria-hidden="true"></div>
+    <div class="bg-shape shape-c" aria-hidden="true"></div>
+
+    <header class="site-header section-reveal">
+      <a class="brand" href="#top" aria-label="LumenFlow home">
+        <span class="brand-mark">LF</span>
+        <span class="brand-text">LumenFlow</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#workspace">Workspace</a>
+        <a href="#board">Board</a>
+        <a href="#pulse">Pulse</a>
+      </nav>
+      <button id="paletteTrigger" class="ghost-btn" type="button" aria-label="Open command menu">
+        Command
+        <span>⌘K</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero section-reveal">
+        <p class="eyebrow">Creative project management reimagined</p>
+        <h1>Build momentum with a workspace that feels alive.</h1>
+        <p class="hero-copy">
+          LumenFlow blends strategic planning and expressive UI so your team can capture ideas,
+          prioritize what matters, and ship with clarity.
+        </p>
+        <div class="hero-actions">
+          <button id="startNow" class="primary-btn" type="button">Create First Item</button>
+          <a href="#board" class="inline-link">Explore the board</a>
+        </div>
+      </section>
+
+      <section id="workspace" class="workspace section-reveal">
+        <article class="panel composer-panel">
+          <h2>Quick Composer</h2>
+          <p>Turn rough ideas into actionable cards in seconds.</p>
+          <form id="itemForm">
+            <label>
+              Title
+              <input id="titleInput" type="text" maxlength="120" required placeholder="Launch onboarding walkthrough" />
+            </label>
+            <div class="form-row">
+              <label>
+                Category
+                <select id="categoryInput">
+                  <option>Design</option>
+                  <option>Growth</option>
+                  <option>Product</option>
+                  <option>Content</option>
+                  <option>Engineering</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select id="priorityInput">
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+            </div>
+            <button class="primary-btn full-width" type="submit">Add to Workspace</button>
+          </form>
+        </article>
+
+        <article class="panel stats-panel" id="pulse">
+          <h2>Pulse Snapshot</h2>
+          <div class="stats-grid">
+            <div class="stat">
+              <span>Total</span>
+              <strong id="totalCount">0</strong>
+            </div>
+            <div class="stat">
+              <span>In Progress</span>
+              <strong id="doingCount">0</strong>
+            </div>
+            <div class="stat">
+              <span>Done</span>
+              <strong id="doneCount">0</strong>
+            </div>
+            <div class="stat highlight">
+              <span>Flow Score</span>
+              <strong id="flowScore">0%</strong>
+            </div>
+          </div>
+          <div class="meter" role="presentation">
+            <span id="meterFill"></span>
+          </div>
+          <p class="hint">Tip: click status chips on cards to move work forward.</p>
+        </article>
+      </section>
+
+      <section id="board" class="board section-reveal">
+        <div class="board-head">
+          <h2>Project Board</h2>
+          <div class="board-controls">
+            <label class="control-field">
+              Search
+              <input id="searchInput" type="search" placeholder="Find by title or category" />
+            </label>
+            <label class="control-field">
+              Status
+              <select id="statusFilter">
+                <option value="all">All</option>
+                <option value="todo">To Do</option>
+                <option value="doing">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+            <label class="control-field">
+              Priority
+              <select id="priorityFilter">
+                <option value="all">All</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="cardsContainer" class="cards-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div id="palette" class="palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command menu">
+      <div class="palette-inner">
+        <p>Command Menu</p>
+        <button data-action="focus-input" type="button">Focus title input</button>
+        <button data-action="filter-high" type="button">Show high priority only</button>
+        <button data-action="show-all" type="button">Show all cards</button>
+        <button data-action="clear-done" type="button">Clear completed cards</button>
+        <button data-action="jump-board" type="button">Jump to board</button>
+      </div>
+    </div>
+
+    <template id="cardTemplate">
+      <article class="task-card">
+        <header>
+          <h3></h3>
+          <button class="delete-btn" type="button" aria-label="Delete item">×</button>
+        </header>
+        <div class="meta-row">
+          <span class="pill category-pill"></span>
+          <span class="pill priority-pill"></span>
+          <button class="pill status-pill" type="button"></button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
